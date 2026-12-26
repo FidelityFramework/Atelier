@@ -12,12 +12,12 @@ Atelier is designed to provide a native app experience with responsive REPL and 
 
 ## Architecture and direction
 
-Atelier follows the [WREN Stack](https://speakez.tech/blog/wren-stack/) (**W**ebView, **R**eactive, **E**mbedded, **N**ative): reactive views and embedded assets paired with native services. The long-term goal is to use Clef to build Atelier itself.
+Atelier follows the [WREN Stack](https://forge.brdpt.dev/FidelityFramework/WRENHello) (**W**ebView, **R**eactive, **E**mbedded, **N**ative): reactive views and embedded assets paired with native services. The long-term goal is to use Clef to build Atelier itself.
 
 - **Reactive views:** Atelier will use [Ranvier](https://github.com/ranvier-org/Ranvier), Shayan Habibi's reactive computation library. Its native path accesses WebCore directly, without compiling the application to JavaScript. [Fickl](https://github.com/shayanhabibi/fickl), also developed by Habibi, is the selected compiler where JavaScript is needed.
-- **Native host:** WrenHello demonstrates a Clef host compiled by Composer that runs without a .NET runtime. The initial Ranvier Native investigation uses a .NET NativeAOT application and a packaged WebCore backend. Connecting it to Clef services and building a Clef-native frontend are still to come.
-- **Compiler services:** ClefAutoComplete (CAC) is a .NET language server that Atelier can access over LSP. Atelier will also read PSG data and build artifacts produced by the compiler. The BAREWire-generated PSG is the authoritative graph representation; JSON phase files provide views for inspection.
-- **Self-hosting:** Future work includes compiling the Clef Compiler Service with Clef and writing views in Clef.
+- **Native host** — WrenHello illustrates the WebView bridge. The earlier Ranvier Native investigation used .NET NativeAOT and a packaged WebCore backend. Connecting the proposed views to Clef services remains design work.
+- **Compiler services** — The self-hosted toolchain provides `clef lsp`. Atelier plans to present compiler diagnostics, graph data and build artifacts. The earlier ClefAutoComplete integration used a .NET host.
+- **Self-hosting** — The compiler is already self-hosted. Writing Atelier's views in Clef remains a goal.
 
 WrenHello provides a reference for the host and its communication bridge. See the [reactive frontend design](docs/06_reactive_frontend.md) for more detail.
 
@@ -27,7 +27,7 @@ flowchart TD
     repl["REPL and HMR<br/>Ranvier · WebCore"]
     psg_view["PSG and compilation views"]
     debug["Debugger and tools"]
-    cac["ClefAutoComplete · LSP"]
+    cac["Clef language server · LSP"]
     ccs["Clef Compiler Service"]
     composer["Composer"]
     runtime["Application runtime"]
@@ -43,7 +43,7 @@ The diagram shows the intended flow. The native views, service connections and d
 
 ## Planned capabilities
 
-- **Responsive editing:** Support differential compilation and surface code resolution diagnostics and proof obligations with near-immediate feedback as the developer edits. CAC provides language services over LSP. CodeMirror 6 is a candidate editor; a Lezer grammar would provide coloring, while structural and semantic information comes from the compiler.
+- **Responsive editing:** Support differential compilation and surface code resolution diagnostics and proof obligations with near-immediate feedback as the developer edits. The editor will request language services over LSP. CodeMirror 6 is a candidate editor; a Lezer grammar would provide coloring, while structural and semantic information comes from the compiler.
 - **REPL and HMR:** Provide interactive evaluation and hot module replacement with responsive design-time feedback in the native app.
 - **PSG and compilation views:** Explore the graph, nanopass outputs, obligations, and related MLIR and LLVM artifacts supplied by the compiler.
 - **Proof obligations:** Show compiler-produced obligations and solver results alongside the relevant graph nodes.
