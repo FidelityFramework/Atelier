@@ -237,7 +237,7 @@ Nothing downstream of CCS computes a semantic fact; the IDE reads. The Photograp
 
 ### PSG as the Foundation
 
-The Program Semantic Graph (PSG) is the single source of truth for Atelier's tooling. CCS publishes a `Fidelity.PSG` revision in the BAREWire-generated binary graph representation. JSON nanopass dumps and the final JSON PSG are projections for inspection; they do not define the graph. Atelier's scoped access, subscription and delivery across a host boundary build on that graph contract. The graph's own vocabulary, as CCS carries it today:
+The Program Semantic Graph (PSG) is the single source of truth for Atelier's tooling. CCS publishes a `PHG` revision in the BAREWire-generated binary graph representation. JSON nanopass dumps and the final JSON PSG are projections for inspection; they do not define the graph. Atelier's scoped access, subscription and delivery across a host boundary build on that graph contract. The graph's own vocabulary, as CCS carries it today:
 
 | Feature | PSG facts read |
 |---------|----------------|
