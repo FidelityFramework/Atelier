@@ -53,9 +53,9 @@ The proposed **Fidelity.WebGPU** package is the browser-facing WebGPU surface. K
 
 1. **Generated interface:** faithful F# access to the selected WebGPU declarations, including the asynchronous and nullable cases the browser defines.
 2. **Authored integrity helpers:** declared GPU buffer layouts, checked size and range conversions, capability checks, device/resource lifecycle and error reporting. These helpers can use the generated interface without changing its ownership.
-3. **Application and UI adapters:** Atelier-specific graph scene, camera, selection and visual semantics. Fidelity.UI can express shared UI behavior and lifetime expectations independently of the chosen renderer.
+3. **Application and UI adapters:** Atelier-specific graph scene, camera, selection and visual semantics. UI can express shared UI behavior and lifetime expectations independently of the chosen renderer.
 
-The package can serve non-UI WebGPU compute too. Fidelity.UI need not become the authority for generic buffers or shader dispatch. Likewise Xantham need not encode Atelier's graph or accounting contracts in a general bindings generator. A future native WebGPU package would require a separately justified native API, binding and interoperability contract; a JavaScript API binding does not automatically provide it.
+The package can serve non-UI WebGPU compute too. UI need not become the authority for generic buffers or shader dispatch. Likewise Xantham need not encode Atelier's graph or accounting contracts in a general bindings generator. A future native WebGPU package would require a separately justified native API, binding and interoperability contract; a JavaScript API binding does not automatically provide it.
 
 The generated layer should retain the faithful browser API for advanced use, and the authored checked path should make its conditions clear. In F#, lifecycle wrappers and runtime checks help prevent misuse but cannot alone guarantee unique ownership across all aliases. A future Clef-native implementation can explore stronger resource judgments without overstating the current Fickl/F# guarantees.
 

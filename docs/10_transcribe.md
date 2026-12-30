@@ -2,7 +2,7 @@
 
 > **Status:** Placeholder. This document establishes the directional intent for the Transcribe feature. Detailed design and implementation specifics will be authored as the feature lands.
 >
-> **Naming.** Composer's JavaScript-targeting docs use the same name for a different feature: source absorption, lifting a JavaScript implementation into Clef source (`javascript-targeting/05_supply_chain_and_transcribe.md`, also followed by Fidelity.CloudEdge). This document and the clef-lang-site Xantham page use it for binding ingestion. Which feature keeps the name is not settled here; until it is, read "Transcribe" in this document as the binding-ingestion feature.
+> **Naming.** Composer's JavaScript-targeting docs use the same name for a different feature: source absorption, lifting a JavaScript implementation into Clef source (`javascript-targeting/05_supply_chain_and_transcribe.md`, also followed by CloudEdge). This document and the clef-lang-site Xantham page use it for binding ingestion. Which feature keeps the name is not settled here; until it is, read "Transcribe" in this document as the binding-ingestion feature.
 
 ## What Transcribe Is
 
